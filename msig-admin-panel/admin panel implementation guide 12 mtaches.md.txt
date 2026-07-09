@@ -1,0 +1,252 @@
+# MSIG Match Winner Prediction Admin Panel (12 Matches)
+
+## Objective
+
+Allow administrators to manage tournament-wide predictions, publish match winners, calculate user scores across all 12 matches, and generate a ranked leaderboard.
+
+---
+
+# Features
+
+## Dashboard
+
+Display
+
+- Total Users
+- Total Entries
+- Matches Completed
+- Total Predictions
+
+---
+
+## Search
+
+Search by
+
+- Name
+- Email
+- Mobile
+
+Debounced search (300–500ms).
+
+---
+
+## Filters
+
+Support filtering by
+
+- Tournament
+- Match
+- Submission Status
+- Date Range
+
+Filters can be combined.
+
+---
+
+## User Listing
+
+Columns
+
+| Field | Description |
+|--------|-------------|
+| User | Participant Name |
+| Email | Email |
+| Mobile | Contact Number |
+| Correct Predictions | X / 12 |
+| Rank | Tournament Rank |
+| Submitted At | Timestamp |
+| Actions | View Details |
+
+---
+
+## User Details
+
+Selecting a user displays all 12 match predictions.
+
+Example
+
+Match 1 → Thailand ✔
+
+Match 2 → Vietnam ✔
+
+Match 3 → Malaysia ✖
+
+...
+
+Match 12 → Thailand ✔
+
+Also display
+
+- Total Correct
+- Percentage Accuracy
+- Current Rank
+
+---
+
+## Winner Management
+
+Admin selects
+
+- Match
+
+Publishes
+
+- Winner
+
+Publishing triggers
+
+- Score calculation
+- Leaderboard refresh
+- Statistics update
+
+---
+
+## Ranking Algorithm
+
+For each match
+
+if predictedTeam == actualWinner
+
+score += 1
+
+else
+
+score += 0
+
+Total Score
+
+0–12
+
+Leaderboard Sort
+
+1. Total Score DESC
+
+2. Earliest Submission Time ASC
+
+This ensures ties are broken fairly.
+
+---
+
+## Match Statistics
+
+Each match displays
+
+- Winner
+- Total Predictions
+- Prediction Distribution
+- Accuracy Percentage
+
+Example
+
+Thailand
+
+1,820 Picks
+
+71%
+
+Vietnam
+
+720 Picks
+
+29%
+
+---
+
+## Sorting
+
+Sortable columns
+
+- User
+- Correct Predictions
+- Rank
+- Submission Date
+
+Ascending / Descending.
+
+---
+
+## Export
+
+CSV Export
+
+Supports current filters.
+
+---
+
+## APIs
+
+### Get Users
+
+GET /api/admin/users
+
+Supports
+
+- page
+- limit
+- search
+- sortBy
+- order
+
+---
+
+### Get User Predictions
+
+GET /api/admin/users/{userId}/predictions
+
+Returns
+
+12 match predictions
+
+---
+
+### Publish Winner
+
+POST /api/admin/matches/{matchId}/winner
+
+Body
+
+{
+    "winner": "Thailand"
+}
+
+---
+
+### Leaderboard
+
+GET /api/admin/leaderboard
+
+Returns
+
+- Rank
+- User
+- Correct Predictions
+- Score
+
+---
+
+### Export
+
+GET /api/admin/export
+
+---
+
+## Permissions
+
+Only authenticated administrators may
+
+- View submissions
+- Publish winners
+- Export data
+- View leaderboard
+
+---
+
+## Future Enhancements
+
+- Bulk winner publishing
+- Tie-breaker question support
+- Prize winner selection
+- Tournament analytics dashboard
+- Email notifications to winners
+- Audit log for winner updates

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80" width="100%" height="100%">
+  <defs>
+    <linearGradient id="msigBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#005BAC" />
+      <stop offset="100%" stop-color="#003D73" />
+    </linearGradient>
+    <linearGradient id="msigRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E60012" />
+      <stop offset="100%" stop-color="#B3000E" />
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+  <g filter="url(#glow)">
+    <!-- Dynamic Emblem -->
+    <path d="M15 15 L45 15 L60 40 L45 65 L15 65 L30 40 Z" fill="url(#msigRed)" />
+    <path d="M35 15 L65 15 L80 40 L65 65 L35 65 L50 40 Z" fill="url(#msigBlue)" opacity="0.9" />
+    <circle cx="47" cy="40" r="6" fill="#FFFFFF" />
+    
+    <!-- MSIG Text -->
+    <text x="95" y="48" font-family="'Inter', 'Montserrat', 'Arial Black', sans-serif" font-size="38" font-weight="900" fill="#FFFFFF" letter-spacing="2">MSIG</text>
+    <text x="96" y="65" font-family="'Inter', 'Montserrat', sans-serif" font-size="9" font-weight="600" fill="#D4AF37" letter-spacing="3.5">MITSUI SUMITOMO INSURANCE</text>
+  </g>
+</svg>

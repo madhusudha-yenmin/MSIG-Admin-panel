@@ -1,0 +1,190 @@
+# MSIG Match Winner Prediction Admin Panel
+
+## Objective
+
+Provide administrators with a centralized interface to monitor user submissions, search participants, filter predictions, and rank users based on prediction results.
+
+---
+
+# Features
+
+## Dashboard
+
+Display summary cards.
+
+- Total Predictions
+- Predictions Today
+- Correct Predictions
+- Incorrect Predictions
+
+---
+
+## Search
+
+Search by
+
+- Name
+- Email
+- Mobile Number
+
+Search should be debounced (300–500ms).
+
+---
+
+## Filters
+
+Support filtering by
+
+- Match
+- Prediction
+- Winner Status
+- Submission Date
+
+Multiple filters should work together.
+
+---
+
+## Sorting
+
+Sortable columns:
+
+- Name
+- Email
+- Submission Date
+- Prediction
+- Winner Status
+- Points
+
+Clicking a column toggles:
+
+Ascending
+
+Descending
+
+---
+
+## Winner Ranking
+
+Once the actual match winner is published:
+
+System compares
+
+Prediction == Winner
+
+Correct prediction:
+
+Points = 1
+
+Wrong prediction:
+
+Points = 0
+
+Clicking the **Winner** or **Points** column sorts users by ranking:
+
+1. Highest Points
+2. Earliest Submission Time (tie-breaker)
+
+---
+
+## Prediction Table
+
+Columns
+
+| Field | Description |
+|--------|-------------|
+| Name | User Name |
+| Email | Email Address |
+| Mobile | Contact Number |
+| Match | Match Name |
+| Predicted Team | Selected Team |
+| Actual Winner | Published Winner |
+| Status | Correct / Wrong |
+| Points | Ranking Score |
+| Submitted At | Timestamp |
+
+---
+
+## User Details
+
+Clicking a row opens a side panel containing:
+
+- User Details
+- Contact Information
+- Prediction
+- Winner
+- Status
+- Submission Time
+
+---
+
+## Export
+
+Allow exporting filtered results as CSV.
+
+---
+
+## API Endpoints
+
+### Get Predictions
+
+GET /api/admin/predictions
+
+Supports
+
+- page
+- limit
+- search
+- match
+- prediction
+- status
+- sortBy
+- order
+
+---
+
+### Update Winner
+
+POST /api/admin/match/{id}/winner
+
+Body
+
+{
+    "winner": "Thailand"
+}
+
+---
+
+### Export CSV
+
+GET /api/admin/predictions/export
+
+---
+
+## Ranking Logic
+
+if prediction == winner
+
+points = 1
+
+else
+
+points = 0
+
+Sort Priority
+
+1. Points DESC
+2. SubmittedAt ASC
+
+---
+
+## Pagination
+
+Server-side pagination.
+
+Default page size: 25
+
+---
+
+## Permissions
+
+Only authenticated administrators can access this module.

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MSIG ASEAN Championship 2026 • Admin Panel</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&family=Outfit:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+    <!-- ===================================================================
+         1. AUTHENTICATION / LOGIN OVERLAY
+         =================================================================== -->
+    <div id="login-overlay" class="login-overlay active">
+        <div class="login-card glass-card">
+            <div class="login-header">
+                <div class="login-logo"><img src="assets/images/msig-logo.png" alt="MSIG Logo"></div>
+                <h3 class="font-heading" style="color: #000000; font-size: 1.1rem; margin-bottom: 0.25rem;">🛡️ MSIG
+                    SECURITY</h3>
+                <h1 class="font-heading" style="color: #000000;">Admin Panel Login</h1>
+                <p class="login-sub">ASEAN Championship 2026 • 12-Match Tournament</p>
+            </div>
+            <form id="login-form" class="login-form" novalidate>
+                <div class="form-group">
+                    <label for="admin-email">Admin Email Address</label>
+                    <input type="email" id="admin-email" value="admin@msig.com" placeholder="admin@msig.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="admin-pin">Security PIN / Password</label>
+                    <input type="password" id="admin-pin" value="msig2026" placeholder="••••••••" required>
+                </div>
+                <div id="login-error" class="login-error" style="display: none;">⚠️ Invalid credentials. Please use
+                    admin@msig.com / msig2026</div>
+                <button type="submit" class="btn btn-primary btn-block font-heading">
+                    <span>Unlock Admin Dashboard</span>
+                    <span aria-hidden="true">→</span>
+                </button>
+            </form>
+            <div class="login-footer">
+                <span>💡 Default Demo Credentials pre-filled for convenience</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         2. MAIN ADMIN APPLICATION
+         =================================================================== -->
+    <div id="admin-app" class="admin-app" style="display: none;">
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar glass-card">
+            <div class="sidebar-brand">
+                <div class="brand-logo"><img src="assets/images/msig-logo.png" alt="MSIG Logo"></div>
+                <div class="brand-text">
+                    <span class="brand-title font-heading">MSIG ADMIN</span>
+                    <span class="brand-subtitle">12-Match Tournament</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button type="button" class="nav-item active" data-tab="dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-label">Dashboard</span>
+                </button>
+                <button type="button" class="nav-item" data-tab="leaderboard">
+                    <span class="nav-icon">👥</span>
+                    <span class="nav-label">Users & Leaderboard</span>
+                </button>
+                <button type="button" class="nav-item" data-tab="winners">
+                    <span class="nav-icon">⚽</span>
+                    <span class="nav-label">Winner Management</span>
+                </button>
+                <button type="button" class="nav-item" data-tab="analytics">
+                    <span class="nav-icon">📈</span>
+                    <span class="nav-label">Match Statistics</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="admin-user-profile">
+                    <div class="admin-avatar">A</div>
+                    <div class="admin-info">
+                        <strong class="admin-name">Super Admin</strong>
+                        <span class="admin-role">Authenticated</span>
+                    </div>
+                </div>
+                <button type="button" id="btn-logout" class="btn-logout" title="Log Out">🔒</button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header Bar -->
+            <header class="top-bar glass-card">
+                <div class="top-bar-left">
+                    <h2 id="page-title" class="page-title font-heading">Dashboard Overview</h2>
+                    <p id="page-desc" class="page-desc">Real-time tournament analytics and submission metrics</p>
+                </div>
+                <div class="top-bar-right">
+                    <div class="quick-stats-badge">
+                        <span>⚡ Status: <strong style="color: #10B981;">Live Tournament</strong></span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- ===============================================================
+                 TAB 1: DASHBOARD OVERVIEW
+                 =============================================================== -->
+            <section id="tab-dashboard" class="tab-view active">
+                <!-- Stat Cards Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card glass-card stat-card-blue">
+                        <div class="stat-icon"
+                            style="background: linear-gradient(135deg, rgba(0, 91, 172, 0.15) 0%, rgba(0, 91, 172, 0.25) 100%); color: #005BAC; border: 1px solid rgba(0, 91, 172, 0.3);">
+                            👥</div>
+                        <div class="stat-data">
+                            <span class="stat-label">Total Users</span>
+                            <h3 id="stat-total-users" class="stat-value font-heading">0</h3>
+                            <span class="stat-trend">+12% this week</span>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-card stat-card-red">
+                        <div class="stat-icon"
+                            style="background: linear-gradient(135deg, rgba(229, 26, 34, 0.15) 0%, rgba(229, 26, 34, 0.25) 100%); color: #E51A22; border: 1px solid rgba(229, 26, 34, 0.3);">
+                            ⚽</div>
+                        <div class="stat-data">
+                            <span class="stat-label">Matches Completed</span>
+                            <h3 id="stat-matches-completed" class="stat-value font-heading">0 / 12</h3>
+                            <span class="stat-trend">Tournament in progress</span>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-card stat-card-blue">
+                        <div class="stat-icon"
+                            style="background: linear-gradient(135deg, rgba(0, 91, 172, 0.15) 0%, rgba(229, 26, 34, 0.15) 100%); color: #005BAC; border: 1px solid rgba(229, 26, 34, 0.3);">
+                            🎯</div>
+                        <div class="stat-data">
+                            <span class="stat-label">Total Predictions</span>
+                            <h3 id="stat-total-predictions" class="stat-value font-heading">0</h3>
+                            <span class="stat-trend">12 picks per entry</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Preview Sections -->
+                <div class="dashboard-widgets-grid">
+                    <div class="widget-box glass-card">
+                        <div class="widget-header">
+                            <h3 class="font-heading">🏆 Top Leaderboard Preview</h3>
+                            <button type="button" class="btn-link" onclick="switchTab('leaderboard')">View All
+                                →</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Rank</th>
+                                        <th>Participant</th>
+                                        <th>Correct Picks</th>
+                                        <th>Score</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dashboard-leaderboard-body">
+                                    <!-- Populated via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="widget-box glass-card">
+                        <div class="widget-header">
+                            <h3 class="font-heading">🔥 Recent Match Activity</h3>
+                            <button type="button" class="btn-link" onclick="switchTab('analytics')">View Stats
+                                →</button>
+                        </div>
+                        <div id="dashboard-recent-matches" class="recent-matches-list">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===============================================================
+                 TAB 2: LEADERBOARD & USER LISTING
+                 =============================================================== -->
+            <section id="tab-leaderboard" class="tab-view">
+                <div class="glass-card section-panel">
+                    <!-- Control Toolbar (Search, Filters, Export) -->
+                    <div class="table-toolbar">
+                        <div class="search-box">
+                            <span class="search-icon">🔍</span>
+                            <input type="text" id="input-search-users" placeholder="Search by Name,Email,Mobile...">
+                        </div>
+
+                        <div class="filter-group">
+                            <select id="filter-tournament" class="form-select">
+                                <option value="ALL">All Stages / Groups</option>
+                                <option value="Group A">Group A</option>
+                                <option value="Group B">Group B</option>
+                                <option value="Semi-Final">Semi-Finals</option>
+                                <option value="Final">Championship Final</option>
+                            </select>
+
+                            <select id="filter-status" class="form-select">
+                                <option value="ALL">All Submission Statuses</option>
+                                <option value="COMPLETE">12/12 Completed</option>
+                                <option value="TOP_SCORERS">Top Scorers (8+ Correct)</option>
+                            </select>
+
+                            <button type="button" id="btn-export-csv" class="btn btn-gold font-heading">
+                                <span>📥 Export CSV</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- User Listing Table -->
+                    <div class="table-responsive">
+                        <table class="data-table full-table">
+                            <thead>
+                                <tr>
+                                    <th class="sortable" data-sort="rank">Rank <span class="sort-icon">↕</span></th>
+                                    <th class="sortable" data-sort="name">Participant <span class="sort-icon">↕</span>
+                                    </th>
+                                    <th>Email Address</th>
+                                    <th>Mobile Number</th>
+                                    <th class="sortable" data-sort="score">Correct Picks <span
+                                            class="sort-icon">↕</span></th>
+                                    <th class="sortable" data-sort="time">Submitted At <span class="sort-icon">↕</span>
+                                    </th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="users-table-body">
+                                <!-- Populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Table Footer & Pagination -->
+                    <div class="table-footer">
+                        <span id="table-showing-info">Showing 0 of 0 submissions</span>
+                        <div class="pagination-controls">
+                            <button type="button" id="btn-page-prev" class="btn-page" disabled>← Previous</button>
+                            <span id="page-num-display" class="page-num">Page 1 of 1</span>
+                            <button type="button" id="btn-page-next" class="btn-page" disabled>Next →</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===============================================================
+                 TAB 3: WINNER MANAGEMENT
+                 =============================================================== -->
+            <section id="tab-winners" class="tab-view">
+                <div class="glass-card section-panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3 class="font-heading" style="font-size: 1.4rem;">Official Match Results & Score
+                                Calculation</h3>
+                            <p class="text-muted">Select the winning team for any completed match. Publishing triggers
+                                instant tournament-wide score recalculation and leaderboard ranking!</p>
+                        </div>
+                        <button type="button" id="btn-recalculate-all" class="btn btn-primary font-heading" style="color: #FFFFFF !important;">
+                            <span>⚡ Force Recalculate Scores</span>
+                        </button>
+                    </div>
+
+                    <!-- 12 Fixtures Winner Management Grid -->
+                    <div id="winners-grid" class="winners-grid">
+                        <!-- Populated via JS with 12 cards -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===============================================================
+                 TAB 4: MATCH STATISTICS & ANALYTICS
+                 =============================================================== -->
+            <section id="tab-analytics" class="tab-view">
+                <div class="glass-card section-panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3 class="font-heading" style="font-size: 1.4rem;">Tournament Prediction Distribution</h3>
+                            <p class="text-muted">Detailed breakdown of user pick popularity and accuracy across all 12
+                                fixtures.</p>
+                        </div>
+                    </div>
+
+                    <!-- Statistics Grid -->
+                    <div id="analytics-grid" class="analytics-grid">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ===================================================================
+         3. USER DETAILS SLIDE-OVER DRAWER / MODAL
+         =================================================================== -->
+    <div id="user-modal-overlay" class="modal-overlay">
+        <div class="user-modal glass-card">
+            <div class="modal-header">
+                <div>
+                    <span id="modal-user-rank" class="rank-badge-lg">#1</span>
+                    <h3 id="modal-user-name" class="font-heading text-gradient"
+                        style="font-size: 1.8rem; display: inline-block; margin-left: 0.5rem;">Participant Name</h3>
+                    <p id="modal-user-contact" class="text-muted" style="margin-top: 0.3rem;">email@example.com •
+                        0812345678</p>
+                </div>
+                <button type="button" id="btn-close-modal" class="btn-close">✕</button>
+            </div>
+
+            <div class="modal-stats-bar">
+                <div class="modal-stat">
+                    <span class="label">Total Correct</span>
+                    <strong id="modal-total-correct" class="value" style="color: #E51A22;">0 / 12</strong>
+                </div>
+                <div class="modal-stat">
+                    <span class="label">Accuracy Rate</span>
+                    <strong id="modal-accuracy" class="value" style="color: #E51A22;">0%</strong>
+                </div>
+                <div class="modal-stat">
+                    <span class="label">Submission Timestamp</span>
+                    <strong id="modal-timestamp" class="value" style="font-size: 0.95rem;">-</strong>
+                </div>
+            </div>
+
+            <h4 class="font-heading" style="margin: 1.5rem 0 1rem; font-size: 1.1rem; color: #E51A22; font-weight: 800;">
+                12-Match Predictions Breakdown</h4>
+
+            <div id="modal-predictions-grid" class="modal-predictions-grid">
+                <!-- Populated via JS with 12 match result cards -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast / Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Custom JS -->
+    <script src="assets/js/app.js"></script>
+</body>
+
+</html>
